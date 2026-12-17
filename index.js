@@ -1,3 +1,6 @@
+const http = require('http');
+http.createServer((req, res) => { res.end('ComradeBot is alive'); }).listen(process.env.PORT || 3000);
+
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const P = require('pino');
