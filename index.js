@@ -18,15 +18,21 @@ async function startBot() {
         logger: P({ level: 'silent' }),
         printQRInTerminal: false
     });
+        if (!state.creds.registered) {
+        setTimeout(async () => {
+            try {
+                const code = await sock.requestPairingCode("254718649463");
+                console.log("PAIRING CODE: " + code);
+            } catch (e) { console.log("Pairing error: " + e.message); }
+        }, 3000);
+    }
 
     sock.ev.on('creds.update', saveCreds);
 
     sock.ev.on('connection.update', (update) => {
         const { connection, lastDisconnect, qr } = update;
-        if (qr) {
-            console.log('SCAN THIS QR WITH WHATSAPP:');
-            qrcode.generate(qr, { small: true });
-        }
+                // QR disabled - using pairing code
+        
         if (connection === 'close') {
             const shouldReconnect = lastDisconnect?.error?.output?.statusCode !== DisconnectReason.loggedOut;
             console.log('Connection closed, reconnecting...', shouldReconnect);
